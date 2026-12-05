@@ -12,7 +12,7 @@ export default function ServicesExplorer() {
   return <>
     <div className="service-search-row">
       <div><label htmlFor="service-search">Find the support you need</label><p>Search by service or what you want to do.</p></div>
-      <div className="service-search"><Search size={20} aria-hidden="true" /><input id="service-search" type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Try websites, training, or networking" autoComplete="off" />{query && <button onClick={() => setQuery('')} aria-label="Clear service search"><X size={18} /></button>}</div>
+      <div className="service-search"><Search size={20} aria-hidden="true" /><input id="service-search" type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Try websites, training, or software" autoComplete="off" />{query && <button onClick={() => setQuery('')} aria-label="Clear service search"><X size={18} /></button>}</div>
     </div>
     <p className="search-count" role="status" aria-live="polite">{filtered.length} {filtered.length === 1 ? 'service' : 'services'}{query.trim() ? ` matching “${query.trim()}”` : ' to explore'}</p>
     <div className="service-grid services-page">{filtered.map(s => <ServiceCard key={s.id} service={s} index={services.indexOf(s)} />)}</div>

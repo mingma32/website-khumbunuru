@@ -15,7 +15,7 @@ export const serviceDetails:Record<string,Detail>={
     overview:'Choose technology with a clear purpose. We help you assess a need, compare practical options, and plan software, websites, apps, or infrastructure before committing to a project.',
     areas:['Review current tools, working processes, and technology needs','Plan websites, custom apps, business systems, and their user experience','Compare platforms, integrations, access needs, and maintenance options','Create a practical implementation roadmap and discuss priorities'],
     sectors:[{name:industries[0],example:'Plan learning tools, administrative systems, and technology training.'},{name:industries[1],example:'Review inventory, sales, storefront, and customer service workflows.'},{name:industries[3],example:'Improve client records, project collaboration, and digital service delivery.'},{name:industries[5],example:'Plan project data tools, reporting processes, and software requirements.'}],
-    projectTypes:['Technology Review','Website or App Planning','System & Workflow Design','Technology Roadmap'],related:['software','web','networking']},
+    projectTypes:['Technology Review','Website or App Planning','System & Workflow Design','Technology Roadmap'],related:['software','web']},
   ai:{
     overview:'Explore AI and digital marketing around a specific business goal. We discuss useful tasks, human review, content needs, and the channels that fit your audience.',
     areas:['AI use-case discovery and workflow automation planning','Content and campaign planning for relevant audiences','Digital marketing strategy and website content improvement','Human review, responsible data handling, and practical team guidance'],
@@ -25,12 +25,7 @@ export const serviceDetails:Record<string,Detail>={
     overview:'Get practical help with the computers and software you use every day. We begin with the problem and discuss setup, troubleshooting, maintenance, or the next step for your equipment.',
     areas:['Computer setup and software configuration','Hardware and software troubleshooting','Maintenance, updates, and backup guidance','Advice on suitable equipment and a manageable support plan'],
     sectors:[{name:industries[3],example:'Workstation setup and everyday office software assistance.'},{name:industries[0],example:'Computer lab setup and staff troubleshooting support.'},{name:industries[1],example:'Support for the devices and software used in retail operations.'}],
-    projectTypes:['Computer Setup','Troubleshooting','Software Configuration','Maintenance Guidance'],related:['networking','training','consulting']},
-  networking:{
-    overview:'Connect your workplace with a network that fits its size, layout, and day-to-day needs. We discuss connectivity, devices, configuration, and the people responsible for ongoing support.',
-    areas:['Office network and Wi-Fi planning','Network setup, configuration, and connectivity troubleshooting','Device access, sharing, and network documentation','Guidance for maintaining and expanding your network'],
-    sectors:[{name:industries[3],example:'Office connectivity, shared resources, and team access.'},{name:industries[0],example:'Classroom, computer lab, and administrative connectivity.'},{name:industries[2],example:'Guest and staff connectivity planning for a hospitality business.'}],
-    projectTypes:['Office Network Setup','Wi-Fi Planning','Connectivity Troubleshooting','Network Review'],related:['support','consulting']},
+    projectTypes:['Computer Setup','Troubleshooting','Software Configuration','Maintenance Guidance'],related:['training','consulting']},
   training:{
     overview:'Build practical technology skills through training shaped around the learner. Discuss your starting point, the tools you use, and the tasks you want to do confidently.',
     areas:['Computer and everyday software skills','Website, digital tools, and IT fundamentals','Practical AI awareness and workflow guidance','Team training and learning plans tailored to agreed goals'],

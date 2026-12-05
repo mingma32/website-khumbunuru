@@ -1,0 +1,108 @@
+/* Analogous Himalayan blues: ~60% neutral surfaces, 30% navy, 10% turquoise.
+   Turquoise is reserved for emphasis on navy; Ocean Blue carries light-surface links. */
+:root {
+  --navy: #002453;
+  --accent: #00F9E9;
+  --ocean: #087CA7;
+  /* Darkened Ocean Blue meets AA for small text on both white and ice white. */
+  --teal: #00658D;
+  --cyan: var(--accent);
+  --ink: #002453;
+  --muted: #52677F;
+  --surface: #FFFFFF;
+  --soft: #F0F7FC;
+  --line: #DCE7F2;
+  --header: #fffffff5;
+  --shadow: 0 12px 36px #0024530d;
+  --violet: var(--ocean);
+}
+:root[data-theme=dark] {
+  --ink: #F0F7FC;
+  --muted: #BBCDDF;
+  --surface: #002453;
+  --soft: #001C42;
+  --line: #315779;
+  --header: #002453f5;
+  --teal: #00F9E9;
+  --shadow: 0 12px 36px #00132d40;
+}
+::selection { background: var(--accent); color: var(--navy); }
+a, button, input, select, textarea { transition: color .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease; }
+:where(a, button, input, select, textarea, summary):focus-visible { outline: 3px solid var(--ocean); outline-offset: 4px; }
+.hero, .page-hero, [data-theme=dark] .page-hero {
+  background: radial-gradient(ellipse at 95% 5%, #087CA74d, transparent 58%), linear-gradient(125deg, #002453, #003866) !important;
+  color: #FFFFFF;
+  border-color: #315779;
+}
+.hero h1, .hero h2, .page-hero h1 { color: #FFFFFF; }
+.hero-copy h1 span, [data-theme=dark] .hero-copy h1 span {
+  background: none; color: var(--accent); -webkit-text-fill-color: var(--accent);
+}
+.hero .eyebrow, .page-hero .eyebrow, .hero-note svg { color: var(--accent); }
+.hero .lead, .hero-note, .page-hero .lead { color: #DCE7F2; }
+.himalayan-panel { background: #00245399; border-color: #416487; box-shadow: 0 20px 50px #00132d26; }
+.himalayan-panel > svg, .himalayan-panel .panel-foot { color: var(--accent); }
+.himalayan-panel p { color: #DCE7F2; }
+.himalayan-panel .eyebrow { color: var(--accent); }
+.panel-foot { border-color: #416487; }
+.primary, .primary:hover, .primary:focus-visible,
+[data-theme=dark] .primary, [data-theme=dark] .primary:hover,
+.cta .white-button {
+  background: var(--accent); color: var(--navy); border-color: var(--accent);
+  box-shadow: 0 6px 20px #00245314;
+}
+.primary:hover, .primary:focus-visible, [data-theme=dark] .primary:hover,
+.cta .white-button:hover { background: #65FFF3; color: var(--navy); box-shadow: 0 8px 28px #00F9E933; }
+.hero .secondary { background: transparent; color: #FFFFFF; border-color: #8DAAC5; }
+.hero .secondary:hover { background: #087CA733; border-color: var(--accent); }
+.hero :focus-visible, .page-hero :focus-visible, .cta :focus-visible, footer :focus-visible { outline-color: var(--accent); }
+.text-link, .contact-details a, .founder-role { color: var(--teal); }
+.text-link:hover, .navigation > a:not(.button):hover { color: var(--ink); }
+.text-link, .consultation-select { border-color: var(--line); }
+.service-card .text-link:after, .blog-content > .text-link:after { background: var(--line); }
+.service-card, .blog-card, .sector-card, .mission-grid article, .contact-form {
+  border-color: var(--line); box-shadow: 0 4px 18px #00245306;
+}
+.service-card:hover, .blog-card:hover, .sector-card:hover {
+  border-color: var(--ocean); box-shadow: var(--shadow);
+}
+.sector-card { transition: border-color .25s ease, box-shadow .25s ease; }
+.icon-box, .service-card .icon-box, [class*="tone-"] { background: var(--soft); color: var(--teal); }
+.service-card:hover .icon-box { background: var(--soft); color: var(--teal); }
+.process, .search-empty, .founder-placeholder, .placeholder-note, .service-search { border-color: var(--line); }
+.process:before { background: var(--ocean) !important; }
+.filters button.selected { background: var(--navy); border-color: var(--navy); color: #FFFFFF; }
+[data-theme=dark] .filters button.selected { background: var(--accent); border-color: var(--accent); color: var(--navy); }
+.blog-art, .blog-card:nth-child(3n) .blog-art { background: var(--soft); color: var(--teal); }
+.blog-card:nth-child(3n+2) .blog-art { background: var(--navy); color: var(--accent); }
+.cta { background: radial-gradient(ellipse at top right, #087CA74d, transparent 65%), var(--navy); border-color: #315779; box-shadow: var(--shadow); }
+.cta .eyebrow, .footer-grid > div > a.footer-cta { color: var(--accent); }
+.cta p, .footer-grid p, .footer-grid > div > a:not(.footer-brand) { color: #DCE7F2; }
+.cta h2, footer h3 { color: #FFFFFF; }
+footer { background: var(--navy); color: #FFFFFF; border-color: #315779; }
+footer::before { background: radial-gradient(ellipse at bottom right, #087CA733, transparent 60%); }
+footer::after { background: linear-gradient(90deg, transparent, var(--accent), var(--ocean), transparent); }
+.footer-grid > div > a:hover, footer .text-link, .footer-grid > div > a.footer-cta { color: var(--accent); }
+.footer-bottom { border-color: #315779; color: #BBCDDF; }
+.social-link { background: #003866; border-color: #416487; color: var(--accent); }
+a.social-link:hover, a.social-link:focus-visible { background: #00496D; box-shadow: 0 0 22px #00F9E926; }
+.social-pending, .footer-grid p.social-note { color: #BBCDDF; }
+.theme-toggle .theme-switch { background: #DCE7F2; border-color: #8DAAC5; }
+.theme-toggle .theme-switch[data-state=checked] { background: var(--ocean); border-color: var(--ocean); }
+.scroll-progress > div { background: linear-gradient(90deg, var(--ocean), var(--accent)); }
+.map-paths { stroke: #8DAAC5; }
+.map-signals, .map-signals path:nth-child(n) { stroke: var(--ocean); }
+.map-node rect, [data-theme=dark] .map-node rect { fill: var(--soft); stroke: var(--line); }
+.map-node text, [data-theme=dark] .map-node text { fill: var(--ink); }
+.map-node .map-small, [data-theme=dark] .map-node .map-small { fill: var(--muted); }
+.map-node > svg, [data-theme=dark] .map-node > svg { color: var(--teal); }
+.map-center rect { fill: var(--navy); stroke: var(--accent); }
+.map-center text { fill: #FFFFFF; }
+.map-center .map-small { fill: #DCE7F2; }
+.map-mobile > div:nth-child(n) svg { color: var(--teal); }
+.map-mobile .map-mobile-center { background: var(--navy); color: #FFFFFF; }
+.map-mobile-center > span { color: #DCE7F2; }
+[data-theme=dark] .technology-map { background: var(--soft); }
+@media (prefers-reduced-motion: reduce) {
+  a, button, input, select, textarea, .sector-card { transition: none; }
+}

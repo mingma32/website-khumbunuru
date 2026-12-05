@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import './brand.css';
+import './identity.css';
 import Navbar from '@/components/Navbar';
 import ScrollExperience from '@/components/ScrollExperience';
 import {Footer} from '@/components/Site';

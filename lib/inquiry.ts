@@ -1,9 +1,9 @@
-export type Inquiry={name:string;company:string;email:string;phone:string;service:string;industry:string;projectType:string;message:string};
+export type Inquiry={name:string;company:string;email:string;service:string;industry:string;message:string};
 export function parseInquiry(value:unknown,allowedServices:readonly string[]):Inquiry|null {
   if(!value || typeof value!=='object' || Array.isArray(value))return null;
   const raw=value as Record<string,unknown>;
   if(raw._honey)return null;
-  const limits={name:120,company:160,email:254,phone:40,service:120,industry:120,projectType:160,message:5000};
+  const limits={name:120,company:160,email:254,service:120,industry:120,message:5000};
   const fields={} as Inquiry;
   for(const key of Object.keys(limits) as (keyof Inquiry)[]){
     const val=raw[key]??'';
@@ -17,7 +17,7 @@ export function parseInquiry(value:unknown,allowedServices:readonly string[]):In
 /** Opens a draft only. The visitor must press Send in their email app. */
 export function buildInquiryMailto(fields:Record<string,string>,recipient:string):string {
   const subject=fields.service==='Free Consultation'?'Free consultation request — Khumbu Nuru I.T. Services':'Website inquiry — '+(fields.service||'General inquiry');
-  const labels:Record<string,string>={name:'Name',company:'Company',email:'Reply email',phone:'Phone',service:'Service',industry:'Industry / sector',projectType:'Project type',message:'Message'};
+  const labels:Record<string,string>={name:'Name',company:'Company',email:'Reply email',service:'Service',industry:'Industry / sector',message:'Message'};
   const body=Object.entries(labels).map(([key,label])=>label+': '+(fields[key]?.trim()||'Not provided')).join('\n\n');
   return 'mailto:'+recipient+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
 }

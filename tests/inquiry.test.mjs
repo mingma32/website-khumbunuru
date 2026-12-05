@@ -6,11 +6,11 @@ const source=readFileSync(new URL('../lib/inquiry.ts',import.meta.url),'utf8');
 const js=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
 const {parseInquiry,buildInquiryMailto,submitInquiry}=await import('data:text/javascript;base64,'+Buffer.from(js).toString('base64'));
 const allowed=['Free Consultation','Software Development'];
-const sample={name:' Test User ',email:'customer@example.com',service:'Free Consultation',industry:'Education & Training',projectType:'Mobile App',message:'Discuss an attendance app.'};
+const sample={name:' Test User ',email:'customer@example.com',service:'Free Consultation',industry:'Education & Training',message:'Discuss an attendance app.'};
 const config={recipient:'khumbunuru@gmail.com',siteUrl:'https://khumbu-nuru-it.sandrarobertsa810.chatgpt.site'};
 test('valid sector inquiry preserves details and trims name',()=>{
   const data=parseInquiry(sample,allowed);
-  assert.equal(data.name,'Test User');assert.equal(data.company,'');assert.equal(data.industry,sample.industry);assert.equal(data.projectType,'Mobile App');
+  assert.equal(data.name,'Test User');assert.equal(data.company,'');assert.equal(data.industry,sample.industry);
 });
 test('invalid or malicious input never reaches the provider',()=>{
   for(const change of [{name:''},{email:'invalid'},{email:'customer@example.com\r\nBcc: bad@example.com'},{service:'Unknown Service'},{message:' '},{message:'a'.repeat(5001)},{company:123},{_honey:'spam'},{industry:'a'.repeat(121)}]){
@@ -19,11 +19,11 @@ test('invalid or malicious input never reaches the provider',()=>{
   assert.equal(parseInquiry(null,allowed),null);assert.equal(parseInquiry([],allowed),null);
 });
 test('email fallback preserves every field and the intended recipient',()=>{
-  const url=new URL(buildInquiryMailto({...sample,company:'My company',phone:'9800000000'},config.recipient));
+  const url=new URL(buildInquiryMailto({...sample,company:'My company'},config.recipient));
   assert.equal(url.pathname,config.recipient);
   assert.match(url.searchParams.get('subject'),/Free consultation request/);
   const body=url.searchParams.get('body');
-  for(const value of ['My company','9800000000',sample.email,sample.industry,sample.projectType,sample.message])assert.ok(body.includes(value));
+  for(const value of ['My company',sample.email,sample.industry,sample.message])assert.ok(body.includes(value));
 });
 test('draft encoding preserves Nepali and query-like text without adding recipients',()=>{
   const message='नमस्ते & subject=test # body ? cc=other@example.com';
@@ -44,7 +44,9 @@ test('AJAX acceptance sends every field to the intended mailbox without navigati
   assert.equal(request.url,'https://formsubmit.co/ajax/khumbunuru@gmail.com');
   const body=JSON.parse(request.body);
   assert.equal(body._replyto,sample.email);
-  for(const key of ['email','service','industry','projectType','message'])assert.equal(body[key],sample[key]);
+  assert.equal(body.phone,undefined);
+  assert.equal(body.projectType,undefined);
+  for(const key of ['email','service','industry','message'])assert.equal(body[key],sample[key]);
   assert.equal(body._url,config.siteUrl+'/contact');
   assert.equal(body._template,'table');
   assert.equal(body._captcha,undefined);

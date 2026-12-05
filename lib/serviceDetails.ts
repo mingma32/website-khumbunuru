@@ -1,4 +1,4 @@
-export const industries=['Education & Training','Retail & E-Commerce','Tourism & Hospitality','Professional Services','Organizations & Institutions','Engineering & Infrastructure','Hydropower & Energy','Other / Not Sure'];
+export const industries=['Education & Training','Retail & E-Commerce','Tourism & Hospitality','Professional Services','Organizations & Institutions','Engineering & Infrastructure','Hydropower & Energy'];
 type Detail={overview:string;areas:string[];sectors:{name:string;example:string}[];projectTypes:string[];related:string[]};
 export const serviceDetails:Record<string,Detail>={
   software:{

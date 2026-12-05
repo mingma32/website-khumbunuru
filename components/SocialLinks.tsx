@@ -13,5 +13,5 @@ export default function SocialLinks() {
   return <div className="footer-social"><h3>Connect with us</h3><div className="social-links">
     <a className="social-link" href={'mailto:'+company.email} aria-label="Email Khumbu Nuru" title="Email us"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a>
     {profiles.map(profile => <a key={profile.platform} className="social-link" href={profile.url!} target="_blank" rel="noopener noreferrer" aria-label={`${profile.name} (opens in a new tab)`} title={profile.name}><SocialIcon platform={profile.platform}/></a>)}
-  </div><a className="text-link" href="/contact#inquiry-form">Send us a message →</a></div>;
+  </div><a className="text-link" href="/contact#inquiry-form">Send us a message</a></div>;
 }

@@ -57,10 +57,10 @@ export default function ContactForm({intent,requestedService,requestedIndustry,s
     <input type="hidden" name="_captcha" value="true"/>
     <div className="form-grid">
       <label>Name <span>*</span><input name="name" autoComplete="name" required maxLength={120} placeholder="Your full name"/></label>
-      <label>Company<input name="company" autoComplete="organization" maxLength={160} placeholder="Company or organization"/></label>
+      <label>Company or organization<input name="company" autoComplete="organization" maxLength={160} placeholder="Company or organization"/></label>
       <label className="full-width">Email <span>*</span><input name="email" type="email" autoComplete="email" required maxLength={254} placeholder="you@example.com"/></label>
       <label className="full-width">Service <span>*</span><select name="service" required value={service} onChange={event=>setService(event.target.value)}><option value="">Select a service</option><option>Free Consultation</option>{services.map(s=><option key={s.id}>{s.title}</option>)}</select></label>
-      <label className="full-width">Industry / sector<select name="industry" value={industry} onChange={event=>setIndustry(event.target.value)}><option value="">Select a sector (optional)</option>{industries.map(value=><option key={value}>{value}</option>)}</select></label>
+      <label className="full-width">Industry / sector (optional)<select name="industry" value={industry} onChange={event=>setIndustry(event.target.value)}><option value="">Select a sector (optional)</option>{industries.map(value=><option key={value}>{value}</option>)}</select></label>
       <label className="full-width">Message <span>*</span><textarea name="message" required maxLength={5000} rows={5} placeholder="What are you working on, and how can we help?"/></label>
     </div>
     <p className="form-note">Required fields are marked with *. Your inquiry is submitted to {company.email}.</p>

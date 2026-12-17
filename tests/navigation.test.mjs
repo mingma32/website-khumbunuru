@@ -33,6 +33,28 @@ const {default:Navbar}=await import(moduleUrl('components/Navbar.tsx'));
 const {default:Contact}=await import(moduleUrl('app/contact/page.tsx'));
 const {default:ServiceDetail}=await import(moduleUrl('app/services/[slug]/page.tsx'));
 const {default:Article}=await import(moduleUrl('app/blog/[slug]/page.tsx'));
+const {default:sitemap}=await import(moduleUrl('app/sitemap.ts'));
+
+test('sitemap contains each public route exactly once on the final www domain',()=>{
+  const urls=sitemap().map(entry=>entry.url);
+  const paths=['/','/about','/services','/blog','/contact',...services.map(service=>'/services/'+service.id),...posts.map(post=>'/blog/'+post.slug)];
+  assert.deepEqual(urls,paths.map(path=>'https://www.khamsangtrek.in'+path));
+  assert.equal(new Set(urls).size,urls.length);
+  for(const url of urls){
+    const parsed=new URL(url);
+    assert.equal(parsed.search,'');
+    assert.equal(parsed.hash,'');
+    assert.doesNotMatch(parsed.pathname,/^\/(admin|internal|api|callback|signin-with-chatgpt|signout-with-chatgpt)(\/|$)/);
+  }
+  const robots=readFileSync(resolve(root,'app/robots.txt'),'utf8');
+  assert.match(robots,/^Sitemap: https:\/\/www\.khamsangtrek\.in\/sitemap\.xml$/m);
+});
+
+test('new articles automatically appear in the generated sitemap',()=>{
+  posts.push({...posts[0],slug:'future-published-article'});
+  try {assert.ok(sitemap().some(entry=>entry.url==='https://www.khamsangtrek.in/blog/future-published-article'));}
+  finally {posts.pop();}
+});
 const html=node=>renderToStaticMarkup(node);
 
 function assertValidLinks(markup){

@@ -16,3 +16,6 @@ Disallow: /internal/
 Disallow: /signin-with-chatgpt
 Disallow: /signout-with-chatgpt
 Disallow: /callback
+
+# Discover the sitemap on the final, non-redirecting production domain.
+Sitemap: https://www.khamsangtrek.in/sitemap.xml

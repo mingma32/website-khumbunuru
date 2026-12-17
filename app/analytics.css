@@ -1,0 +1,3 @@
+.analytics-settings{display:block;margin:12px auto;padding:6px 12px;border:1px solid var(--line);border-radius:5px;background:var(--surface,#fff);color:inherit;font-size:.75rem}
+.analytics-consent{position:fixed;bottom:16px;left:16px;z-index:100;width:min(440px,calc(100% - 32px));padding:20px;background:var(--surface,#fff);color:var(--ink,var(--navy));border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 32px #0002;max-height:calc(100dvh - 32px);overflow:auto}
+.analytics-consent p{font-size:.875rem;line-height:1.6;margin:10px 0 16px}.analytics-consent>div{display:flex;flex-wrap:wrap;gap:10px}.analytics-consent .button{flex:1;white-space:nowrap}

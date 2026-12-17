@@ -1,5 +1,7 @@
 # Khumbu Nuru I.T. Services
 
+GA4 integration and live verification instructions: [ANALYTICS.md](./ANALYTICS.md). Measurement ID: `G-041DLEE65F`; analytics loads only after visitor consent. Enable the documented GA4 browser-history page-view setting before live verification.
+
 Vercel-ready copy of the existing Khumbu Nuru website. Includes all page routes, service and blog details, logo, photo, fonts, theme toggle, animations, consultation links, and the inquiry form addressed to khumbunuru@gmail.com.
 
 ## Development

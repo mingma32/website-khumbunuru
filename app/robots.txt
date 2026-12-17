@@ -1,0 +1,18 @@
+# Apply these rules to all compliant crawlers, including Googlebot and Bingbot.
+User-agent: *
+
+# Allow all public pages and rendering resources, including future articles.
+Allow: /
+
+# Reserve admin and internal areas; match the root and its children precisely.
+Disallow: /admin$
+Disallow: /admin?
+Disallow: /admin/
+Disallow: /internal$
+Disallow: /internal?
+Disallow: /internal/
+
+# Authentication actions and callbacks are utility URLs, not search content.
+Disallow: /signin-with-chatgpt
+Disallow: /signout-with-chatgpt
+Disallow: /callback

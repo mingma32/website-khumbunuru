@@ -1,7 +1,34 @@
+import type {Metadata} from 'next';
 import ConsultationLink from '@/components/ConsultationLink';
 import {MapPin,Mountain} from 'lucide-react';
 import {services} from '@/lib/content';
 import {CTA,ServiceCard} from '@/components/Site';
+
+const seoTitle = 'IT Services in Nepal | Khumbu Nuru I.T. Services';
+const seoDescription = 'Khumbu Nuru provides IT services in Nepal, including website development, custom software, AI marketing and IT consulting. Book your free consultation today.';
+
+export const metadata: Metadata = {
+  // Use absolute URLs to preserve the homepage canonical's trailing slash.
+  metadataBase: null,
+  title: {absolute: seoTitle},
+  description: seoDescription,
+  alternates: {canonical: 'https://www.khamsangtrek.in/'},
+  openGraph: {
+    title: seoTitle,
+    description: seoDescription,
+    url: 'https://www.khamsangtrek.in/',
+    siteName: 'Khumbu Nuru I.T. Services',
+    type: 'website',
+    images: [{url: 'https://www.khamsangtrek.in/images/khumbu-nuru-logo.png', alt: 'Khumbu Nuru mountain and circuit logo'}],
+  },
+  twitter: {
+    card: 'summary',
+    title: seoTitle,
+    description: seoDescription,
+    images: ['https://www.khamsangtrek.in/images/khumbu-nuru-logo.png'],
+  },
+};
+
 export default function Home(){return <>
 <section className="hero"><div className="container hero-grid"><div className="hero-copy"><p className="eyebrow">FROM KHUMBU. FOR WHAT COMES NEXT.</p><h1>Practical technology.<br/><span>Himalayan possibility.</span></h1><p className="lead">Websites, software, and everyday IT support for the people building businesses and communities in the Himalayas and beyond.</p><div className="button-row"><ConsultationLink className="button primary">Book a Free Consultation</ConsultationLink><a href="/services" className="button secondary">Explore Our Services</a></div><p className="hero-note"><MapPin size={18}/>Khunde village · Solukhumbu, Nepal</p></div><div className="himalayan-panel"><Mountain size={100} strokeWidth={1} aria-hidden="true"/><p className="eyebrow">LOCAL UNDERSTANDING. A WIDER OUTLOOK.</p><h2>Useful ideas.<br/>Built around your world.</h2><p>A clearer way to manage inquiries. Less time repeating paperwork. New skills for your next opportunity.</p><div className="panel-foot">Software · Websites · Support · Learning</div></div></div></section>
 <section className="section container"><div className="section-heading"><div><p className="eyebrow">HOW WE CAN HELP</p><h2>Technology that earns<br/>its place in your day.</h2></div><p>Start with the work you want to make easier. We’ll help you choose a useful tool, build a solution, or learn a better way to use what you have.</p></div><div className="service-grid">{services.map(service=><ServiceCard key={service.id} service={service}/>)}</div></section>

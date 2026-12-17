@@ -1,10 +1,14 @@
 'use client';
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {company,services} from '@/lib/content';
 import {industries} from '@/lib/serviceDetails';
 import {buildInquiryMailto,parseInquiry,submitInquiry} from '@/lib/inquiry';
 import ConsultationLink from '@/components/ConsultationLink';
 import InquiryThankYou from '@/components/InquiryThankYou';
+
+const subscribeToOrigin = () => () => {};
+const getClientOrigin = () => company.siteUrl || window.location.origin;
+const getServerOrigin = () => company.siteUrl;
 
 export default function ContactForm({intent,requestedService,requestedIndustry,submitted=false}:{intent?:string;requestedService?:string;requestedIndustry?:string;submitted?:boolean}){
   const allowed=['Free Consultation',...services.map(s=>s.title)];
@@ -15,13 +19,12 @@ export default function ContactForm({intent,requestedService,requestedIndustry,s
   const [error,setError]=useState('');
   const [busy,setBusy]=useState(false);
   const [accepted,setAccepted]=useState(submitted);
-  const [siteUrl,setSiteUrl]=useState(company.siteUrl);
+  const siteUrl=useSyncExternalStore(subscribeToOrigin,getClientOrigin,getServerOrigin);
   const inFlight=useRef(false);
   const form=useRef<HTMLFormElement>(null);
   const thankYou=useRef<HTMLElement>(null);
 
   useEffect(()=>{if(accepted)thankYou.current?.focus();},[accepted]);
-  useEffect(()=>{setSiteUrl(company.siteUrl || window.location.origin);},[]);
   async function send(event:React.FormEvent<HTMLFormElement>){
     event.preventDefault();
     if(inFlight.current)return;

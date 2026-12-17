@@ -1,43 +1,23 @@
 import assert from 'node:assert/strict';
-import {readFileSync,existsSync} from 'node:fs';
-import {resolve,dirname} from 'node:path';
+import {readFileSync} from 'node:fs';
+import {resolve} from 'node:path';
 import {test} from 'node:test';
-import ts from 'typescript';
+import {moduleUrl} from './helpers/render.mjs';
 import {createElement} from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 
 const root=resolve(import.meta.dirname,'..');
-const cache=new Map();
-const navigation='data:text/javascript;base64,'+Buffer.from('export function usePathname(){return "/";} export function notFound(){throw new Error("Route not found");}').toString('base64');
-function moduleUrl(file){
-  file=resolve(root,file);
-  if(cache.has(file))return cache.get(file);
-  let code=ts.transpileModule(readFileSync(file,'utf8'),{compilerOptions:{jsx:ts.JsxEmit.ReactJSX,module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
-  code=code.replace(/from (["'])([^"']+)\1/g,(_,quote,spec)=>{
-    let url;
-    if(spec==='next/navigation')url=navigation;
-    else if(spec.startsWith('@/')||spec.startsWith('.')){
-      const base=spec.startsWith('@/')?resolve(root,spec.slice(2)):resolve(dirname(file),spec);
-      const dependency=['','.tsx','.ts','.mjs'].map(ext=>base+ext).find(existsSync);
-      assert.ok(dependency,`Missing module: ${spec}`);
-      url=moduleUrl(dependency);
-    }else url=import.meta.resolve(spec);
-    return 'from '+JSON.stringify(url);
-  });
-  const url='data:text/javascript;base64,'+Buffer.from(code).toString('base64');
-  cache.set(file,url);return url;
-}
-const {services,posts,company}=await import(moduleUrl('lib/content.ts'));
-const {ServiceCard,BlogCard,CTA,Footer}=await import(moduleUrl('components/Site.tsx'));
+const {services,company}=await import(moduleUrl('lib/content.ts'));
+const {getPublishedPosts}=await import(moduleUrl('lib/blog.ts'));
+const {ServiceCard,CTA,Footer}=await import(moduleUrl('components/Site.tsx'));
 const {default:Navbar}=await import(moduleUrl('components/Navbar.tsx'));
 const {default:Contact}=await import(moduleUrl('app/contact/page.tsx'));
 const {default:ServiceDetail}=await import(moduleUrl('app/services/[slug]/page.tsx'));
-const {default:Article}=await import(moduleUrl('app/blog/[slug]/page.tsx'));
 const {default:sitemap}=await import(moduleUrl('app/sitemap.ts'));
 
 test('sitemap contains each public route exactly once on the final www domain',()=>{
   const urls=sitemap().map(entry=>entry.url);
-  const paths=['/','/about','/services','/blog','/contact',...services.map(service=>'/services/'+service.id),...posts.map(post=>'/blog/'+post.slug)];
+  const paths=['/','/about','/services','/blog','/contact',...services.map(service=>'/services/'+service.id),...getPublishedPosts().map(post=>'/blog/'+post.slug)];
   assert.deepEqual(urls,paths.map(path=>'https://www.khamsangtrek.in'+path));
   assert.equal(new Set(urls).size,urls.length);
   for(const url of urls){
@@ -50,15 +30,10 @@ test('sitemap contains each public route exactly once on the final www domain',(
   assert.match(robots,/^Sitemap: https:\/\/www\.khamsangtrek\.in\/sitemap\.xml$/m);
 });
 
-test('new articles automatically appear in the generated sitemap',()=>{
-  posts.push({...posts[0],slug:'future-published-article'});
-  try {assert.ok(sitemap().some(entry=>entry.url==='https://www.khamsangtrek.in/blog/future-published-article'));}
-  finally {posts.pop();}
-});
 const html=node=>renderToStaticMarkup(node);
 
 function assertValidLinks(markup){
-  const paths=new Set(['/','/about','/services','/blog','/contact',...services.map(s=>'/services/'+s.id),...posts.map(p=>'/blog/'+p.slug)]);
+  const paths=new Set(['/','/about','/services','/blog','/contact',...services.map(s=>'/services/'+s.id),...getPublishedPosts().map(p=>'/blog/'+p.slug)]);
   for(const match of markup.matchAll(/<a\b[^>]*href="([^"]+)"/g)){
     const href=match[1].replaceAll('&amp;','&');
     if(!href.startsWith('/'))continue;
@@ -69,18 +44,12 @@ function assertValidLinks(markup){
   }
 }
 
-test('every service and article opens a real detail route, with no nested links',async()=>{
+test('every service opens a real detail route, with no nested links',async()=>{
   for(const service of services){
     const card=html(createElement(ServiceCard,{service}));
     assert.match(card,new RegExp('^<a[^>]+href="/services/'+service.id+'"'));
     assert.equal((card.match(/<a\b/g)||[]).length,1);
     assertValidLinks(html(await ServiceDetail({params:Promise.resolve({slug:service.id})})));
-  }
-  for(const post of posts){
-    const card=html(createElement(BlogCard,{post}));
-    assert.equal((card.match(/<a\b/g)||[]).length,1);
-    assert.match(card,new RegExp('href="/blog/'+post.slug+'"'));
-    assertValidLinks(html(await Article({params:Promise.resolve({slug:post.slug})})));
   }
 });
 

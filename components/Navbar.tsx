@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 import ConsultationLink from '@/components/ConsultationLink';
 import BrandLogo from '@/components/BrandLogo';
 import ThemeToggle from '@/components/ThemeToggle';
@@ -11,12 +12,12 @@ export default function Navbar() {
     {['Home','About','Services','Blog','Contact'].map(label => {
       const href = label === 'Home' ? '/' : '/' + label.toLowerCase();
       const active = href === '/' ? path === href : path === href || path.startsWith(href + '/');
-      return <a key={label} href={href} aria-current={active ? 'page' : undefined}>{label}</a>;
+      return <Link key={label} href={href} aria-current={active ? 'page' : undefined} onClick={event => event.currentTarget.closest('details')?.removeAttribute('open')}>{label}</Link>;
     })}
     <ConsultationLink className="button primary nav-cta" />
   </>;
   return <header className="site-header"><div className="container nav-row">
-    <a className="wordmark" href="/" aria-label="Khumbu Nuru I.T. Services home"><BrandLogo/></a>
+    <Link className="wordmark" href="/" aria-label="Khumbu Nuru I.T. Services home"><BrandLogo/></Link>
     <nav aria-label="Main navigation" className="navigation desktop-navigation">{links}</nav>
     <div className="header-controls"><ThemeToggle/>
       <details className="mobile-navigation">

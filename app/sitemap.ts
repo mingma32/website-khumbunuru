@@ -1,17 +1,14 @@
-import type { MetadataRoute } from 'next';
-import { posts, services } from '@/lib/content';
-import { serviceDetails } from '@/lib/serviceDetails';
+import type {MetadataRoute} from 'next';
+import {services} from '@/lib/content';
+import {getPublishedPosts, siteOrigin} from '@/lib/blog';
+import {serviceDetails} from '@/lib/serviceDetails';
 
-// The apex domain redirects to www. List only final, public, indexable URLs.
-// Blog and service entries come from the same data used to render their routes.
+// Use the same published-only source as the listing and article routes.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const origin = 'https://www.khamsangtrek.in';
-  const paths = [
-    '/', '/about', '/services', '/blog', '/contact',
-    ...services.filter(service => serviceDetails[service.id]).map(service => `/services/${service.id}`),
-    ...posts.map(post => `/blog/${post.slug}`),
+  const paths = ['/', '/about', '/services', '/blog', '/contact',
+    ...services.filter(service => serviceDetails[service.id]).map(service => `/services/${service.id}`)];
+  return [
+    ...[...new Set(paths)].map(path => ({url: `${siteOrigin}${path}`})),
+    ...getPublishedPosts().map(post => ({url: `${siteOrigin}/blog/${post.slug}`})),
   ];
-
-  // No fabricated lastmod dates: the content currently has no verified timestamps.
-  return [...new Set(paths)].map(path => ({ url: `${origin}${path}` }));
 }

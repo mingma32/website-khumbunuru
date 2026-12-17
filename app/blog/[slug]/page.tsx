@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import {notFound} from 'next/navigation';
 import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import {CTA} from '@/components/Site';
 import {formatPublicationDate, getPublishedPost, getPublishedPosts} from '@/lib/blog';
 import {getArticleMetadata, getArticleStructuredData} from '@/lib/blog-seo';
@@ -35,7 +36,10 @@ export default async function Article({params}: ArticleProps) {
         width={post.featuredImage.width} height={post.featuredImage.height}
         sizes="(max-width: 650px) calc(100vw - 40px), (max-width: 900px) calc(100vw - 64px), 830px" preload/>
       <div className="article-body blog-prose">
-        <ReactMarkdown skipHtml disallowedElements={['img']} components={{h1: ({children}) => <h2>{children}</h2>}}>{post.content}</ReactMarkdown>
+        <ReactMarkdown skipHtml remarkPlugins={[remarkGfm]} disallowedElements={['img']} components={{
+          h1: ({children}) => <h2>{children}</h2>,
+          table: ({children}) => <div className="article-table" role="region" aria-label="Article comparison table" tabIndex={0}><table>{children}</table></div>,
+        }}>{post.content}</ReactMarkdown>
       </div>
       <Link href="/blog" className="text-link">Back to all insights</Link>
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(getArticleStructuredData(post)).replace(/</g, '\\u003c')}}/>

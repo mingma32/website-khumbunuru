@@ -20,6 +20,7 @@ const articleSchema = z.object({
     height: z.number().int().positive(),
   }),
   author: text,
+  authorType: z.enum(['Person', 'Organization']).optional(),
   publicationDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(value => {
     const date = new Date(value + 'T00:00:00Z');
     return !Number.isNaN(date.valueOf()) && date.toISOString().slice(0, 10) === value;

@@ -27,6 +27,11 @@
 .blog-prose pre code { padding: 0; }
 .blog-prose hr { border: 0; border-top: 1px solid var(--line); margin-block: 32px; }
 .blog-prose strong { color: var(--ink); }
+.article-table { max-width: 100%; overflow-x: auto; margin-block: 28px; border: 1px solid var(--line); border-radius: 10px; }
+.article-table table { width: 100%; border-collapse: collapse; font-size: .9375rem; text-align: left; }
+.article-table th, .article-table td { padding: 16px 20px; border-bottom: 1px solid var(--line); min-width: 180px; vertical-align: top; }
+.article-table th { color: var(--ink); background: var(--soft); font-weight: 650; }
+.article-table tbody tr:last-child td { border-bottom: 0; }
 .blog-article > .text-link { min-height: 44px; display: inline-flex; align-items: center; }
 @media (max-width: 650px) {
   .blog-empty { padding: 32px 22px; }

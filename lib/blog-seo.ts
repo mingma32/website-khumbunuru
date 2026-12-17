@@ -21,7 +21,7 @@ export function getArticleStructuredData(post: BlogPost) {
   return {
     '@context': 'https://schema.org', '@type': 'BlogPosting',
     headline: post.title, description: post.description, datePublished: post.publicationDate,
-    author: {'@type': 'Person', name: post.author},
+    author: {'@type': post.authorType ?? 'Person', name: post.author},
     publisher: {
       '@type': 'Organization', name: 'Khumbu Nuru I.T. Services', url: siteOrigin,
       logo: {'@type': 'ImageObject', url: `${siteOrigin}/images/khumbu-nuru-logo.png`},

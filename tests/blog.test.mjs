@@ -135,5 +135,20 @@ test('SEO defaults and custom canonical propagate to structured data', () => {
     assert.equal(json.datePublished, '2026-01-02');
     assert.equal(json.author.name, 'Test author');
     assert.equal(json.image.url, 'https://www.khamsangtrek.in/images/blog/test.png');
+    assert.equal(getArticleStructuredData({...post, author: 'Khumbu Nuru I.T. Services', authorType: 'Organization'}).author['@type'], 'Organization');
   } finally { f.cleanup(); }
+});
+
+test('Markdown comparison tables render semantic headers in a keyboard-accessible scrolling region', async () => {
+  const f = fixture();
+  const previous = process.cwd();
+  try {
+    f.write('comparison', {}, '| Manual management | Digital management |\n| --- | --- |\n| Notebooks | Organized bookings |');
+    process.chdir(f.root);
+    const article = html(await Article({params: Promise.resolve({slug: 'comparison'})}));
+    assert.match(article, /role="region" aria-label="Article comparison table" tabindex="0"/);
+    assert.match(article, /<thead>/);
+    assert.match(article, /<th>Manual management<\/th>/);
+    assert.match(article, /<td>Organized bookings<\/td>/);
+  } finally { process.chdir(previous); f.cleanup(); }
 });

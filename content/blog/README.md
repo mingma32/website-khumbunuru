@@ -16,6 +16,7 @@ The blog reads real articles from this directory. There are no sample posts. The
 | `description` | Yes | A short summary for cards and the article introduction |
 | `featuredImage` | Yes | Object containing `src` (e.g. `/images/blog/your-photo.webp`), `alt`, numeric `width` and numeric `height` |
 | `author` | Yes | The real author's name |
+| `authorType` | No | `Person` (default) or `Organization` for a company byline |
 | `publicationDate` | Yes | The real publication date, `YYYY-MM-DD` |
 | `status` | Yes | `draft` or `published` |
 | `seoTitle` | No | Exact SEO title; defaults to the title plus ` | Khumbu Nuru I.T. Services` |
@@ -29,7 +30,7 @@ While writing, `metadata.json` may contain only `{"status":"draft"}`. Draft bodi
 
 ## Markdown support
 
-Use ordinary Markdown paragraphs, `##` and `###` headings, **bold**, *emphasis*, lists, blockquotes, links and fenced code blocks. The page supplies the H1 title; a Markdown H1 is rendered as H2 to keep a single H1. Raw HTML and executable MDX are disabled. Links are sanitized by the Markdown renderer. Inline Markdown images are intentionally disabled; the required featured image has validated alt text, dimensions and responsive optimization.
+Use ordinary Markdown paragraphs, `##` and `###` headings, **bold**, *emphasis*, lists, blockquotes, links, comparison tables and fenced code blocks. The page supplies the H1 title; a Markdown H1 is rendered as H2 to keep a single H1. Raw HTML and executable MDX are disabled. Links are sanitized by the Markdown renderer. Inline Markdown images are intentionally disabled; the required featured image has validated alt text, dimensions and responsive optimization.
 
 Publication dates are displayed consistently in UTC. There is no scheduler or browser-based CMS: publishing/unpublishing requires rebuilding and deploying. A future date does not schedule publication; keep the article as a draft until release. Removing an article or changing it back to `draft` removes its route and sitemap entry on the next build. Unknown, removed and draft slugs return 404. Drafts are not sent to the browser; keep confidential source material outside the public Git repository as well.
 
